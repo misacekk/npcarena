@@ -2,12 +2,9 @@ import java.util.*;
 
 public interface Behavior {
 
-    // ✅ ZÁKLAD 1:
-    // metoda act()
-    // NPC provede akci vůči ostatním
+    // ✅ ZÁKLAD 1
     void act(NPC self, ArrayList<NPC> all);
 
-    // ✅ ZÁKLAD 2:
-    // vrátí název chování
+    // ✅ ZÁKLAD 2
     String getName();
 }

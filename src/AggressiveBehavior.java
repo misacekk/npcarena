@@ -2,17 +2,30 @@ import java.util.*;
 
 public class AggressiveBehavior implements Behavior {
 
-    /* ✅ ZÁKLAD 3A:
-     implementuj act()
-     - vyber jiné NPC (ne self)
-     - uber mu HP (např. 5)
-     - vypiš akci */
+    private Random rand = new Random();
 
-    // hint: zkus použít Random
+    // ✅ ZÁKLAD 3A
+    @Override
+    public void act(NPC self, ArrayList<NPC> all) {
 
+        if (all.size() <= 1) return;
 
-    // ✅ ZÁKLAD 4A: getName()
+        NPC target;
 
+        do {
+            target = all.get(rand.nextInt(all.size()));
+        } while (target == self);
 
-    // ⭐ BONUS 1A: útok může být náhodný (např. 3–10 damage)
+        int damage = rand.nextInt(8) + 3;
+
+        target.takeDamage(damage);
+
+        System.out.println(self.getName() + " útočí na " + target.getName() + " za " + damage);
+    }
+
+    // ✅ ZÁKLAD 4A
+    @Override
+    public String getName() {
+        return "Aggressive";
+    }
 }

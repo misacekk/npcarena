@@ -7,55 +7,50 @@ public class Game {
 
     public void start() {
 
-        /* ✅ ZÁKLAD 7:
-         vytvoř alespoň 3 NPC:
-         - různé chování
-         - přidej do seznamu*/
-
+        // ✅ ZÁKLAD 7
+        npcs.add(new NPC("Ork", new AggressiveBehavior()));
+        npcs.add(new NPC("Elf", new PassiveBehavior()));
+        npcs.add(new NPC("Goblin", new RandomBehavior()));
 
         int choice;
 
-        // ✅ ZÁKLAD 8: menu
         do {
-            System.out.println("1 - další kolo");
+            System.out.println("\n1 - další kolo");
+            System.out.println("2 - vypiš NPC");
+            System.out.println("3 - konec");
 
-            // ⭐ BONUS 5: odkomentuj
-            // System.out.println("2 - vypiš NPC");
-
-            // ⭐ BONUS 6:odkomentuj
-            //System.out.println("3 - změň chování NPC");
-
-            System.out.println("4 - konec");
-
-            // TODO načti volbu (patří do ✅ ZÁKLAD 8)
-
+            choice = Integer.parseInt(sc.nextLine());
 
             if (choice == 1) {
 
-                /* ✅ ZÁKLAD 9:
-                 každé NPC provede akci
-                 hint: zkus použít for-each*/
+                // ✅ ZÁKLAD 9
+                for (NPC npc : npcs) {
+                    npc.performAction(npcs);
+                }
 
+                // ⭐ BONUS 6
+                npcs.removeIf(n -> !n.isAlive());
 
-                // ⭐ BONUS 6:
-                // odstraň mrtvé NPC (hp <= 0)
+                // ⭐ BONUS 5
+                System.out.println("\n--- Stav ---");
+                for (NPC npc : npcs) {
+                    npc.printInfo();
+                }
 
-
-                // ⭐ BONUS 7:
-                // pokud zbyde 1 NPC → vypiš vítěze
+                // ⭐ BONUS 7
+                if (npcs.size() == 1) {
+                    System.out.println("Vyhrál: " + npcs.get(0).getName());
+                    break;
+                }
             }
 
-            // ⭐ BONUS 5:
+            // ⭐ BONUS 5
             if (choice == 2) {
-                // TODO vypiš všechny NPC
+                for (NPC npc : npcs) {
+                    npc.printInfo();
+                }
             }
 
-            // ⭐ BONUS 6:
-            if (choice == 3) {
-                // TODO vyber NPC (index)
-                // TODO změň behavior
-            }
-
-        } while (/* TODO podmínka (patří do ✅ ZÁKLAD 8) */);
+        } while (choice != 3);
     }
 }

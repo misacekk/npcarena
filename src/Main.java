@@ -1,8 +1,9 @@
 public class Main {
 
+    // ✅ ZÁKLAD 10
     public static void main(String[] args) {
 
-        // ✅ ZÁKLAD 10: vytvoř Game a spusť start()
-
+        Game game = new Game();
+        game.start();
     }
 }
